@@ -8,7 +8,7 @@ const DEMO_ACCOUNTS = {
 } as const;
 
 export const demoLogin = createServerFn({ method: "POST" })
-  .inputValidator((input: { role: "seller" | "customer" }) => {
+  .validator((input: { role: "seller" | "customer" }) => {
     if (input?.role !== "seller" && input?.role !== "customer") throw new Error("Invalid demo role");
     return input;
   })

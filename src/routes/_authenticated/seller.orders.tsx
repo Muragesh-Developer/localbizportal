@@ -76,7 +76,7 @@ function SellerOrders() {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-sm font-semibold text-navy">#{o.id.slice(0, 8).toUpperCase()}</span>
+                    <span className="font-mono text-sm font-semibold text-navy">#{o.id.slice(-8).toUpperCase()}</span>
                     <OrderStatusBadge status={o.status} />
                     {o.is_demo && <DemoBadge label="Demo order" />}
                   </div>

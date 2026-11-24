@@ -86,7 +86,7 @@ function SellerOverview() {
               <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
                 <div>
                   <p className="font-medium text-navy">{o.customer_name}</p>
-                  <p className="text-xs text-muted-foreground">#{o.id.slice(0, 8).toUpperCase()} · {formatDate(o.created_at)} · {o.order_items.length} item(s)</p>
+                  <p className="text-xs text-muted-foreground">#{o.id.slice(-8).toUpperCase()} · {formatDate(o.created_at)} · {o.order_items.length} item(s)</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="font-semibold">{formatINR(o.total)}</span>

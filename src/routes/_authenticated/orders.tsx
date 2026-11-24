@@ -60,7 +60,7 @@ function OrdersPage() {
               <h2 className="text-xl font-bold text-navy">Order confirmed!</h2>
               <p className="text-sm text-muted-foreground">
                 {placedIds.length} order{placedIds.length > 1 ? "s were" : " was"} sent to the shop{placedIds.length > 1 ? "s" : ""}. Order ID{placedIds.length > 1 ? "s" : ""}:{" "}
-                <span className="font-mono text-foreground">{placedIds.map((id) => `#${id.slice(0, 8).toUpperCase()}`).join(", ")}</span>
+                <span className="font-mono text-foreground">{placedIds.map((id) => `#${id.slice(-8).toUpperCase()}`).join(", ")}</span>
               </p>
             </div>
             <Button asChild variant="outline"><Link to="/marketplace">Continue shopping</Link></Button>
@@ -76,7 +76,7 @@ function OrdersPage() {
               <article key={o.id} className={cn("card-surface overflow-hidden", placedIds.includes(o.id) && "ring-2 ring-success")}>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b bg-muted/60 px-5 py-3 text-sm">
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-                    <span className="font-mono font-semibold text-navy">#{o.id.slice(0, 8).toUpperCase()}</span>
+                    <span className="font-mono font-semibold text-navy">#{o.id.slice(-8).toUpperCase()}</span>
                     <span className="text-muted-foreground">{formatDate(o.created_at)}</span>
                     <span className="text-muted-foreground">{o.businesses?.name}</span>
                   </div>

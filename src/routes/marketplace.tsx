@@ -24,7 +24,12 @@ const SORTS = {
 } as const;
 type SortKey = keyof typeof SORTS;
 
-type MarketSearch = { q?: string; category?: string; sort?: SortKey; view?: "products" | "shops" };
+type MarketSearch = {
+  q?: string | undefined;
+  category?: string | undefined;
+  sort?: SortKey | undefined;
+  view?: "products" | "shops" | undefined;
+};
 
 export const Route = createFileRoute("/marketplace")({
   validateSearch: (s: Record<string, unknown>): MarketSearch => {
