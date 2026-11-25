@@ -6,6 +6,7 @@ export type LearningStep = {
   step: number;
   title: T;
   summary: T;
+  video: { youtubeId: string; title: T };
   sections: { heading: T; points: T[] }[];
   checklist: T[];
   quiz: QuizQuestion[];
@@ -18,6 +19,10 @@ export const LEARNING_STEPS: LearningStep[] = [
     summary: {
       en: "Give your business a legal identity. Udyam and GST registration unlock loans, government schemes and online marketplaces.",
       hi: "अपने व्यवसाय को कानूनी पहचान दें। उद्यम और GST पंजीकरण से ऋण, सरकारी योजनाएँ और ऑनलाइन बाज़ार खुलते हैं।",
+    },
+    video: {
+      youtubeId: "Su1o_oVTor8",
+      title: { en: "Udyam Registration — full process explained", hi: "उद्यम पंजीकरण — पूरी प्रक्रिया समझें" },
     },
     sections: [
       {
@@ -80,6 +85,10 @@ export const LEARNING_STEPS: LearningStep[] = [
       en: "Turn your shop shelf into a digital catalogue — clear photos, honest prices and good descriptions sell products online.",
       hi: "अपनी दुकान को डिजिटल कैटलॉग में बदलें — साफ़ फ़ोटो, सही दाम और अच्छा विवरण ऑनलाइन बिक्री बढ़ाते हैं।",
     },
+    video: {
+      youtubeId: "ZFqvFP4GsvI",
+      title: { en: "Product photography with your smartphone", hi: "स्मार्टफ़ोन से उत्पाद फ़ोटोग्राफ़ी" },
+    },
     sections: [
       {
         heading: { en: "Product photography", hi: "उत्पाद फ़ोटोग्राफ़ी" },
@@ -141,6 +150,10 @@ export const LEARNING_STEPS: LearningStep[] = [
       en: "Pick where to sell. Big marketplaces bring reach, ONDC brings open access, and your own website builds your brand.",
       hi: "तय करें कहाँ बेचना है। बड़े बाज़ार पहुँच देते हैं, ONDC खुली पहुँच देता है, और अपनी वेबसाइट ब्रांड बनाती है।",
     },
+    video: {
+      youtubeId: "iayCHfpYh-s",
+      title: { en: "7 Steps to Start Ecommerce Business (Amazon, Flipkart, Meesho & Website)", hi: "ई-कॉमर्स बिज़नेस शुरू करने के 7 चरण (Amazon, Flipkart, Meesho और वेबसाइट)" },
+    },
     sections: [
       {
         heading: { en: "Marketplaces", hi: "मार्केटप्लेस" },
@@ -200,6 +213,10 @@ export const LEARNING_STEPS: LearningStep[] = [
     summary: {
       en: "Accept money instantly and safely with UPI QR codes and simple online payment options.",
       hi: "UPI QR कोड और आसान ऑनलाइन भुगतान से पैसे तुरंत और सुरक्षित रूप से लें।",
+    },
+    video: {
+      youtubeId: "p-7onthNIjk",
+      title: { en: "UPI payments for small businesses", hi: "छोटे व्यवसायों के लिए UPI भुगतान" },
     },
     sections: [
       {
@@ -261,6 +278,10 @@ export const LEARNING_STEPS: LearningStep[] = [
     summary: {
       en: "Bring customers with social media and offers, then use sales analytics to learn what works.",
       hi: "सोशल मीडिया और ऑफ़र से ग्राहक लाएँ, फिर बिक्री विश्लेषण से सीखें कि क्या काम करता है।",
+    },
+    video: {
+      youtubeId: "yx6adWJJ1OQ",
+      title: { en: "Digital marketing basics for local shops", hi: "स्थानीय दुकानों के लिए डिजिटल मार्केटिंग की बुनियादी बातें" },
     },
     sections: [
       {

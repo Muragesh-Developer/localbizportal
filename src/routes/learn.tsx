@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Award, BookOpen, CheckCircle2, Circle, Languages, ListChecks, Sparkles, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, Award, BookOpen, CheckCircle2, Circle, Languages, ListChecks, Play, Sparkles, Trophy } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -28,8 +28,8 @@ export const Route = createFileRoute("/learn")({
 
 type Lang = "en" | "hi";
 const UI = {
-  en: { checklist: "Checklist", quiz: "Mini quiz", check: "Check answers", complete: "Mark step as complete", completed: "Step completed", next: "Next step", prev: "Previous", pass: "Passed! You can now complete this step.", fail: "Score at least 2 out of 3 to pass. Try again!", progress: "Your progress", learn: "Learning content" },
-  hi: { checklist: "चेकलिस्ट", quiz: "छोटी प्रश्नोत्तरी", check: "उत्तर जाँचें", complete: "चरण पूरा करें", completed: "चरण पूरा हुआ", next: "अगला चरण", prev: "पिछला", pass: "उत्तीर्ण! अब आप यह चरण पूरा कर सकते हैं।", fail: "उत्तीर्ण होने के लिए 3 में से कम से कम 2 सही करें। फिर कोशिश करें!", progress: "आपकी प्रगति", learn: "सीखने की सामग्री" },
+  en: { checklist: "Checklist", quiz: "Mini quiz", check: "Check answers", complete: "Mark step as complete", completed: "Step completed", next: "Next step", prev: "Previous", pass: "Passed! You can now complete this step.", fail: "Score at least 2 out of 3 to pass. Try again!", progress: "Your progress", learn: "Learning content", watch: "Watch and learn" },
+  hi: { checklist: "चेकलिस्ट", quiz: "छोटी प्रश्नोत्तरी", check: "उत्तर जाँचें", complete: "चरण पूरा करें", completed: "चरण पूरा हुआ", next: "अगला चरण", prev: "पिछला", pass: "उत्तीर्ण! अब आप यह चरण पूरा कर सकते हैं।", fail: "उत्तीर्ण होने के लिए 3 में से कम से कम 2 सही करें। फिर कोशिश करें!", progress: "आपकी प्रगति", learn: "सीखने की सामग्री", watch: "देखें और सीखें" },
 };
 
 function LearnPage() {
@@ -152,6 +152,27 @@ function LearnPage() {
             </div>
             <h2 className="mt-3 text-3xl font-bold text-navy">{step.title[lang]}</h2>
             <p className="mt-3 text-lg text-muted-foreground">{step.summary[lang]}</p>
+          </div>
+
+          <div className="card-surface overflow-hidden">
+            <div className="flex items-center gap-2 p-6 pb-4 md:px-8">
+              <Play className="size-5 text-primary" />
+              <h3 className="text-lg font-semibold text-navy">{t.watch}</h3>
+            </div>
+            <div className="px-6 md:px-8">
+              <p className="text-sm font-medium text-muted-foreground">{step.video.title[lang]}</p>
+            </div>
+            <div className="mt-4 aspect-video w-full bg-navy">
+              <iframe
+                key={step.video.youtubeId}
+                src={`https://www.youtube-nocookie.com/embed/${step.video.youtubeId}?rel=0`}
+                title={step.video.title[lang]}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="size-full"
+              />
+            </div>
           </div>
 
           <div className="card-surface p-6 md:p-8">
