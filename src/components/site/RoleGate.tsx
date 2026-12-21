@@ -8,7 +8,15 @@ import { useAuth, type AppRole } from "@/lib/auth";
  * Shows children only for users with one of the allowed roles.
  * This only hides screens — the database security rules enforce real access.
  */
-export function RoleGate({ allow, children, title }: { allow: AppRole[]; children: ReactNode; title: string }) {
+export function RoleGate({
+  allow,
+  children,
+  title,
+}: {
+  allow: AppRole[];
+  children: ReactNode;
+  title: string;
+}) {
   const { roles, loading } = useAuth();
   if (loading) {
     return (
@@ -27,15 +35,10 @@ export function RoleGate({ allow, children, title }: { allow: AppRole[]; childre
           <h1 className="mt-4 text-2xl font-bold text-navy">{title} access only</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             {allow.includes("seller")
-              ? "Register your business from your account page to unlock the seller tools, or try the demo seller account."
+              ? "This area is only for seller accounts. Your customer account can browse shops, purchase products and view orders."
               : "This area is only for authorised administrators."}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {allow.includes("seller") && (
-              <Button asChild>
-                <Link to="/account">Become a seller</Link>
-              </Button>
-            )}
             <Button asChild variant="outline">
               <Link to="/demo">Open demo guide</Link>
             </Button>

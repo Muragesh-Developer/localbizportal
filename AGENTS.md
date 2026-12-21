@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Assistant and installable web app
+- Keep Vyapar AI model calls in server-only helpers, with authenticated API streaming and owner-scoped saved conversations; this prevents credential and chat-history leaks.
+- Keep home-screen installation manifest-only, without an app-shell service worker; preview updates must never be cached.

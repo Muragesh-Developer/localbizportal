@@ -10,10 +10,76 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
+      assistant_messages: {
+        Row: {
+          created_at: string
+          id: string
+          parts: NonNullable<Json>
+          role: string
+          thread_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          parts: NonNullable<Json>
+          role: string
+          thread_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          parts?: NonNullable<Json>
+          role?: string
+          thread_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assistant_messages_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "assistant_threads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      assistant_threads: {
+        Row: {
+          created_at: string
+          generation_started_at: string | null
+          id: string
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          generation_started_at?: string | null
+          id?: string
+          title?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          generation_started_at?: string | null
+          id?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assistant_threads_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       businesses: {
         Row: {
           address: string
@@ -30,6 +96,7 @@ export type Database = {
           phone: string | null
           slug: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           category: string
@@ -64,15 +131,16 @@ export type Database = {
       }
       learning_progress: {
         Row: {
-          checklist: Json
+          checklist: NonNullable<Json>
           completed: boolean
           quiz_score: number | null
           step: number
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          checklist?: Json
+          checklist?: NonNullable<Json>
           completed?: boolean
           quiz_score?: number | null
           step: number
@@ -80,7 +148,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          checklist?: Json
+          checklist?: NonNullable<Json>
           completed?: boolean
           quiz_score?: number | null
           step?: number
@@ -99,6 +167,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           id?: string
@@ -151,6 +220,7 @@ export type Database = {
           status: string
           total: number
         }
+        ComputedFields: never
         Insert: {
           address?: string
           business_id: string
@@ -201,6 +271,7 @@ export type Database = {
           product_id: string
           viewer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -248,6 +319,7 @@ export type Database = {
           price: number
           stock: number
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           category: string
@@ -297,6 +369,7 @@ export type Database = {
           id: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string
@@ -325,6 +398,7 @@ export type Database = {
           reviewer_name: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           comment?: string
           created_at?: string
@@ -360,6 +434,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -379,7 +454,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_exists: { Args: never; Returns: boolean }
+      admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

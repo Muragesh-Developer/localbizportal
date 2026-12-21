@@ -15,6 +15,27 @@
       "when": 1795520187312,
       "tag": "0001_product_images_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797848999114,
+      "tag": "0002_private_ai_conversations_and_safe_signup",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797849050475,
+      "tag": "0003_optimize_private_chat_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797849161814,
+      "tag": "0004_prevent_customer_self_role_escalation",
+      "breakpoints": true
     }
   ]
 }

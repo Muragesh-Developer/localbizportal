@@ -23,11 +23,13 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { useAuth } from "@/lib/auth";
 import { useCart } from "@/lib/cart-store";
 import { Logo } from "./Logo";
+import { InstallApp } from "./InstallApp";
 
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/marketplace", label: "Marketplace" },
   { to: "/learn", label: "Learning Centre" },
+  { to: "/assistant", label: "Vyapar AI" },
   { to: "/about", label: "About Project" },
   { to: "/demo", label: "Demo Guide" },
 ] as const;
@@ -37,7 +39,13 @@ export function Header() {
   const { totals } = useCart();
   const [open, setOpen] = useState(false);
   const displayName = profile?.full_name || user?.email || "Account";
-  const roleLabel = isAdmin ? "Admin" : isSeller ? "Seller" : roles.includes("customer") ? "Customer" : "";
+  const roleLabel = isAdmin
+    ? "Admin"
+    : isSeller
+      ? "Seller"
+      : roles.includes("customer")
+        ? "Customer"
+        : "";
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-lg">
@@ -50,7 +58,9 @@ export function Header() {
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
               className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              activeProps={{ className: "bg-primary-soft text-primary hover:bg-primary-soft hover:text-primary" }}
+              activeProps={{
+                className: "bg-primary-soft text-primary hover:bg-primary-soft hover:text-primary",
+              }}
             >
               {item.label}
             </Link>
@@ -58,6 +68,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <InstallApp />
           <Button asChild variant="ghost" size="icon" className="relative" aria-label="Cart">
             <Link to="/cart">
               <ShoppingCart />
@@ -82,29 +93,41 @@ export function Header() {
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel>
                   <p className="truncate">{displayName}</p>
-                  {roleLabel && <p className="text-xs font-normal text-muted-foreground">{roleLabel} account</p>}
+                  {roleLabel && (
+                    <p className="text-xs font-normal text-muted-foreground">{roleLabel} account</p>
+                  )}
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 {isSeller && (
                   <DropdownMenuItem asChild>
-                    <Link to="/seller"><LayoutDashboard /> Seller dashboard</Link>
+                    <Link to="/seller">
+                      <LayoutDashboard /> Seller dashboard
+                    </Link>
                   </DropdownMenuItem>
                 )}
                 {(isSeller || isAdmin) && (
                   <DropdownMenuItem asChild>
-                    <Link to="/analytics"><BarChart3 /> Market analytics</Link>
+                    <Link to="/analytics">
+                      <BarChart3 /> Market analytics
+                    </Link>
                   </DropdownMenuItem>
                 )}
                 {isAdmin && (
                   <DropdownMenuItem asChild>
-                    <Link to="/admin"><ShieldCheck /> Admin dashboard</Link>
+                    <Link to="/admin">
+                      <ShieldCheck /> Admin dashboard
+                    </Link>
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem asChild>
-                  <Link to="/orders"><Package /> My orders</Link>
+                  <Link to="/orders">
+                    <Package /> My orders
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to="/account"><UserRound /> Account</Link>
+                  <Link to="/account">
+                    <UserRound /> Account
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => void signOut()}>
@@ -118,7 +141,9 @@ export function Header() {
                 <Link to="/auth">Sign in</Link>
               </Button>
               <Button asChild>
-                <Link to="/auth" search={{ mode: "register" }}>Get Started</Link>
+                <Link to="/auth" search={{ mode: "register" }}>
+                  Get Started
+                </Link>
               </Button>
             </div>
           )}
@@ -152,7 +177,9 @@ export function Header() {
                       <Link to="/auth">Sign in</Link>
                     </Button>
                     <Button asChild onClick={() => setOpen(false)}>
-                      <Link to="/auth" search={{ mode: "register" }}>Get Started</Link>
+                      <Link to="/auth" search={{ mode: "register" }}>
+                        Get Started
+                      </Link>
                     </Button>
                   </div>
                 )}

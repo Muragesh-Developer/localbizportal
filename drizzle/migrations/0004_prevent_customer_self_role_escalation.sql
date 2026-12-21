@@ -1,0 +1,1 @@
+DROP POLICY "Users can add seller/customer role to self" ON public.user_roles;

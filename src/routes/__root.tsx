@@ -16,6 +16,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth";
 import { CartProvider } from "@/lib/cart-store";
 import { Header } from "@/components/site/Header";
+import { PhoneNavigation } from "@/components/site/PhoneNavigation";
 import { Footer } from "@/components/site/Footer";
 
 function NotFoundComponent() {
@@ -89,13 +90,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "LocalBiz Portal — Local Business Promotion & Market Analytics" },
       {
         name: "description",
-        content: "Promote local Vijayapura businesses, sell products online and understand your market with simple analytics.",
+        content:
+          "Promote local Vijayapura businesses, sell products online and understand your market with simple analytics.",
       },
+      { name: "theme-color", content: "#2855df" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "author", content: "BLDEA's CET student team" },
-      { property: "og:title", content: "LocalBiz Portal — Local Business Promotion & Market Analytics" },
+      {
+        property: "og:title",
+        content: "LocalBiz Portal — Local Business Promotion & Market Analytics",
+      },
       {
         property: "og:description",
-        content: "Promote local Vijayapura businesses, sell products online and understand your market with simple analytics.",
+        content:
+          "Promote local Vijayapura businesses, sell products online and understand your market with simple analytics.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -105,7 +113,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icons/app-180.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -141,13 +151,14 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <CartProvider>
-          <div className="flex min-h-screen flex-col">
+          <div className="flex min-h-screen flex-col pb-16 lg:pb-0">
             <Header />
             <main className="flex-1">
               {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
               <Outlet />
             </main>
             <Footer />
+            <PhoneNavigation />
           </div>
           <Toaster richColors position="top-right" />
         </CartProvider>

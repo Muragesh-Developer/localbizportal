@@ -1,9 +1,19 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+
+import { canUseSellerTools } from "./assistant";
 
 export type AppRole = "admin" | "seller" | "customer";
 
@@ -80,7 +90,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       roles,
       loading,
       isAdmin: roles.includes("admin"),
-      isSeller: roles.includes("seller"),
+      isSeller: canUseSellerTools(roles),
       refreshAccount: () => loadAccount(session?.user.id),
       signOut: async () => {
         await queryClient.cancelQueries();

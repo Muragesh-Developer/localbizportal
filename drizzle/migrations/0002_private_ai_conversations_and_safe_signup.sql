@@ -1,0 +1,14 @@
+CREATE TABLE public.assistant_threads (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE, title text NOT NULL DEFAULT 'New conversation' CHECK (length(title)<=100), created_at timestamptz NOT NULL DEFAULT now(), generation_started_at timestamptz);
+CREATE INDEX assistant_threads_owner_created ON public.assistant_threads(user_id,created_at DESC,id);
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.assistant_threads TO authenticated;
+GRANT ALL ON public.assistant_threads TO service_role;
+ALTER TABLE public.assistant_threads ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Own conversations" ON public.assistant_threads TO authenticated USING (user_id=auth.uid()) WITH CHECK (user_id=auth.uid());
+CREATE TABLE public.assistant_messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), thread_id uuid NOT NULL REFERENCES public.assistant_threads(id) ON DELETE CASCADE, role text NOT NULL CHECK (role IN ('user','assistant')), parts jsonb NOT NULL CHECK (jsonb_typeof(parts)='array'), created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX assistant_messages_thread_created ON public.assistant_messages(thread_id,created_at,id);
+GRANT SELECT,INSERT ON public.assistant_messages TO authenticated;
+GRANT ALL ON public.assistant_messages TO service_role;
+ALTER TABLE public.assistant_messages ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Own conversation messages" ON public.assistant_messages FOR SELECT TO authenticated USING (EXISTS(SELECT 1 FROM public.assistant_threads t WHERE t.id=thread_id AND t.user_id=auth.uid()));
+CREATE POLICY "Write own conversation messages" ON public.assistant_messages FOR INSERT TO authenticated WITH CHECK (EXISTS(SELECT 1 FROM public.assistant_threads t WHERE t.id=thread_id AND t.user_id=auth.uid()));
+CREATE OR REPLACE FUNCTION public.handle_new_user() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO public AS $function$ BEGIN INSERT INTO public.profiles(id,full_name,email,phone) VALUES(new.id,coalesce(new.raw_user_meta_data->>'full_name',new.raw_user_meta_data->>'name',split_part(new.email,'@',1)),new.email,new.raw_user_meta_data->>'phone') ON CONFLICT(id) DO NOTHING; INSERT INTO public.user_roles(user_id,role) VALUES(new.id,CASE WHEN new.raw_user_meta_data->>'role'='seller' THEN 'seller'::public.app_role ELSE 'customer'::public.app_role END); RETURN new; END $function$;
